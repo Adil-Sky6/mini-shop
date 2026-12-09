@@ -1,27 +1,45 @@
-import { ShoppingBag } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { apiClient } from './services/api_client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Toaster } from 'sonner'
+import { CartProvider } from './contexts/cart_provider'
+import { AdminLayout } from './layouts/admin_layout'
+import { CustomerLayout } from './layouts/customer_layout'
+import AdminDashboardPage from './pages/admin/dashboard_page'
+import AdminOrderDetailPage from './pages/admin/order_detail_page'
+import AdminOrdersPage from './pages/admin/orders_page'
+import AdminProductFormPage from './pages/admin/product_form_page'
+import AdminProductsPage from './pages/admin/products_page'
+import CartPage from './pages/cart_page'
+import CatalogPage from './pages/catalog_page'
+import CheckoutPage from './pages/checkout_page'
+import NotFoundPage from './pages/not_found_page'
+import OrderSuccessPage from './pages/order_success_page'
+import ProductDetailPage from './pages/product_detail_page'
 
-type ApiStatus = 'checking' | 'online' | 'offline'
-
-// Halaman sementara untuk memastikan setup frontend dan koneksi API
 export default function App() {
-  const [apiStatus, setApiStatus] = useState<ApiStatus>('checking')
-
-  useEffect(() => {
-    apiClient
-      .get('/categories')
-      .then(() => setApiStatus('online'))
-      .catch(() => setApiStatus('offline'))
-  }, [])
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6">
-      <ShoppingBag className="size-10 text-primary" />
-      <h1 className="text-2xl font-semibold text-secondary">MiniShop</h1>
-      <p className="text-sm text-muted">
-        Backend API: {apiStatus === 'checking' ? 'memeriksa...' : apiStatus}
-      </p>
-    </main>
+    <BrowserRouter>
+      <CartProvider>
+        <Routes>
+          <Route element={<CustomerLayout />}>
+            <Route index element={<CatalogPage />} />
+            <Route path="products/:id" element={<ProductDetailPage />} />
+            <Route path="cart" element={<CartPage />} />
+            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="order-success" element={<OrderSuccessPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+
+          <Route path="admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="products" element={<AdminProductsPage />} />
+            <Route path="products/new" element={<AdminProductFormPage />} />
+            <Route path="products/:id/edit" element={<AdminProductFormPage />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+          </Route>
+        </Routes>
+        <Toaster position="top-right" closeButton />
+      </CartProvider>
+    </BrowserRouter>
   )
 }
