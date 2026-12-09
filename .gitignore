@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment
+.env
+.env.local
+
+# Build output
+frontend/dist/
+
+# Laravel
+backend/storage/*.key
+backend/public/storage
+
+# Editor dan OS
+.vscode/
+.idea/
+.DS_Store
