@@ -10,7 +10,7 @@ type SettledState<T> = { key: string } & Exclude<RequestState<T>, { status: 'loa
 
 /**
  * Jalankan request setiap key berubah. Status loading diturunkan dari key,
- * jadi tidak perlu setState sinkron di dalam effect. Ubah key untuk memuat ulang.
+ * jadi tidak perlu setState sinkron di dalam effect. Edit key untuk memuat ulang.
  */
 export function useRequest<T>(
   key: string,

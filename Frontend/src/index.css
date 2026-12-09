@@ -1,23 +1,40 @@
-/* Font Inter dari Google Fonts, dengan fallback sistem */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-
   --color-primary: #2563eb;
   --color-secondary: #0f172a;
-  --color-background: #f8fafc;
+  --color-background: #f4f6fa;
   --color-surface: #ffffff;
   --color-ink: #1e293b;
   --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-success: #16a34a;
+  --color-line: #dfe5ef;
+  --color-success: #16834a;
   --color-danger: #dc2626;
 }
 
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  background-color: var(--color-background);
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: #dbeafe;
+  color: var(--color-secondary);
+}
+
+:focus-visible {
+  outline-offset: 3px;
 }

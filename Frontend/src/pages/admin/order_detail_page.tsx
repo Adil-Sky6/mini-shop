@@ -24,7 +24,7 @@ export default function AdminOrderDetailPage() {
         className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Back to orders
+        Kembali ke pesanan
       </Link>
 
       {state.status === 'loading' && (
@@ -37,10 +37,10 @@ export default function AdminOrderDetailPage() {
       {state.status === 'error' && isNotFoundError(state.error) && (
         <EmptyState
           icon={Receipt}
-          title="Order not found"
+          title="Pesanan tidak ditemukan"
           action={
             <Link to="/admin/orders" className={getButtonClasses('primary')}>
-              Back to orders
+              Kembali ke pesanan
             </Link>
           }
         />
@@ -56,21 +56,21 @@ export default function AdminOrderDetailPage() {
       {state.status === 'success' && (
         <>
           <div>
-            <h1 className="text-2xl font-semibold text-secondary">
+            <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">
               {state.data.order_number}
             </h1>
             <p className="mt-1 text-sm text-muted">
-              Placed on {formatDate(state.data.created_at)}
+              Dibuat pada {formatDate(state.data.created_at)}
             </p>
           </div>
 
-          <section className="overflow-x-auto rounded-xl border border-line bg-surface">
+          <section className="overflow-x-auto rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03]">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-line">
-                  <th className={TABLE_HEAD_CELL}>Product</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Unit price</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Quantity</th>
+                  <th className={TABLE_HEAD_CELL}>Produk</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Harga satuan</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Jumlah</th>
                   <th className={`${TABLE_HEAD_CELL} text-right`}>Subtotal</th>
                 </tr>
               </thead>
@@ -82,7 +82,7 @@ export default function AdminOrderDetailPage() {
                         {item.product_name}
                       </span>
                       {item.product_id === null && (
-                        <span className="ml-2 text-xs text-muted">(product removed)</span>
+                        <span className="ml-2 text-xs text-muted">(produk sudah dihapus)</span>
                       )}
                     </td>
                     <td className={`${TABLE_CELL} text-right`}>

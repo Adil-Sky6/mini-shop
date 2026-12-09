@@ -16,27 +16,27 @@ export default function OrderSuccessPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-col items-center text-center">
         <CheckCircle2 className="size-14 text-success" aria-hidden="true" />
-        <h1 className="mt-4 text-2xl font-semibold text-secondary">Order placed</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Pesanan berhasil dibuat</h1>
         <p className="mt-1 text-sm text-muted">
-          Thank you. Your order has been recorded.
+          Terima kasih, pesanan Anda sudah tercatat.
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-4 rounded-xl border border-line bg-surface p-5 text-sm">
+      <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03] p-5 text-sm">
         <div>
-          <dt className="text-muted">Order number</dt>
+          <dt className="text-muted">Nomor pesanan</dt>
           <dd className="mt-1 font-semibold text-secondary">{order.order_number}</dd>
         </div>
         <div>
-          <dt className="text-muted">Order date</dt>
+          <dt className="text-muted">Tanggal pesanan</dt>
           <dd className="mt-1 font-semibold text-secondary">
             {formatDate(order.created_at)}
           </dd>
         </div>
       </dl>
 
-      <section className="rounded-xl border border-line bg-surface">
-        <h2 className="border-b border-line p-4 font-semibold text-secondary">Items</h2>
+      <section className="rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03]">
+        <h2 className="border-b border-line p-4 font-semibold text-secondary">Barang pesanan</h2>
         <ul className="divide-y divide-line">
           {(order.items ?? []).map((item) => (
             <li key={item.id} className="flex items-center justify-between gap-4 p-4">
@@ -62,7 +62,7 @@ export default function OrderSuccessPage() {
 
       <div className="flex justify-center">
         <Link to="/" className={getButtonClasses('primary')}>
-          Back to shop
+          Kembali ke toko
         </Link>
       </div>
     </div>

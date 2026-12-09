@@ -13,10 +13,10 @@ export function QuantitySelector({
   max,
   onChange,
   min = 1,
-  label = 'Quantity',
+  label = 'Jumlah',
 }: QuantitySelectorProps) {
   const buttonClasses =
-    'flex size-9 items-center justify-center text-ink transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent'
+    'flex size-11 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent'
 
   return (
     <div

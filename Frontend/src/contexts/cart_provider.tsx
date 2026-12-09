@@ -23,7 +23,7 @@ function cartReducer(items: CartItem[], action: CartAction): CartItem[] {
       if (!exists) {
         return [...items, action.item]
       }
-      // Produk sama: tambah quantity dan perbarui snapshot harga serta stok
+      // Product sama: tambah quantity dan perbarui snapshot harga serta stok
       return items.map((item) =>
         item.productId === action.item.productId
           ? { ...action.item, quantity: item.quantity + action.item.quantity }
@@ -75,13 +75,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback(
     (product: Product, quantity: number): AddToCartResult => {
       if (product.stock <= 0) {
-        return { success: false, message: `${product.name} is out of stock.` }
+        return { success: false, message: `${product.name} sedang habis.` }
       }
 
       const inCart = items.find((item) => item.productId === product.id)?.quantity ?? 0
-      if (quantity < MIN_QUANTITY || inCart + quantity > product.stock) {
-        const suffix = inCart > 0 ? `, and ${inCart} already in your cart` : ''
-        return { success: false, message: `Only ${product.stock} in stock${suffix}.` }
+      if (quantity < MIN_QUANTITY) {
+        return { success: false, message: 'Pilih jumlah barang minimal 1.' }
+      }
+      if (inCart + quantity > product.stock) {
+        const available = Math.max(product.stock - inCart, 0)
+        return {
+          success: false,
+          message: `Stok ${product.name} yang masih bisa ditambahkan hanya ${available}.`,
+        }
       }
 
       dispatch({ type: 'add', item: toCartItem(product, quantity) })
@@ -119,9 +125,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       if (result.status === 'rejected') {
         if (isNotFoundError(result.reason)) {
-          notices.push(
-            `${item.name} is no longer available and was removed from your cart.`,
-          )
+          notices.push(`${item.name} sudah tidak tersedia dan dihapus dari keranjang.`)
         } else {
           // Gagal konek: pertahankan item, backend tetap memvalidasi saat checkout
           nextItems.push(item)
@@ -131,18 +135,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       const product = result.value
       if (product.stock <= 0) {
-        notices.push(`${product.name} is out of stock and was removed from your cart.`)
+        notices.push(`${product.name} sedang habis dan dihapus dari keranjang.`)
         return
       }
 
       const quantity = Math.min(item.quantity, product.stock)
       if (quantity < item.quantity) {
         notices.push(
-          `${product.name} quantity was reduced to ${quantity}, the remaining stock.`,
+          `Jumlah ${product.name} dikurangi menjadi ${quantity} sesuai stok yang tersedia.`,
         )
       }
       if (product.price !== item.price) {
-        notices.push(`The price of ${product.name} has changed.`)
+        notices.push(`Harga ${product.name} berubah. Periksa kembali total belanja Anda.`)
       }
       nextItems.push(toCartItem(product, quantity))
     })

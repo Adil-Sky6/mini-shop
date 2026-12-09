@@ -18,9 +18,9 @@ const SEARCH_DELAY_MS = 400
 const SKELETON_COUNT = 8
 
 const SORT_OPTIONS: { value: ProductSort; label: string }[] = [
-  { value: 'latest', label: 'Newest' },
-  { value: 'price_asc', label: 'Price: low to high' },
-  { value: 'price_desc', label: 'Price: high to low' },
+  { value: 'latest', label: 'Terbaru' },
+  { value: 'price_asc', label: 'Harga: terendah' },
+  { value: 'price_desc', label: 'Harga: tertinggi' },
 ]
 
 function parseSort(value: string | null): ProductSort {
@@ -91,15 +91,15 @@ export default function CatalogPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-secondary">All products</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-secondary sm:text-4xl">Semua produk</h1>
         <p className="mt-1 text-sm text-muted">
-          Search the catalog, filter by category, and add items to your cart.
+          Cari produk, pilih kategori, lalu tambahkan ke keranjang.
         </p>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="grid gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm sm:grid-cols-[1fr_13rem_13rem] sm:p-4">
         <div className="relative flex-1">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
@@ -109,8 +109,8 @@ export default function CatalogPage() {
             type="search"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search products by name"
-            aria-label="Search products"
+            placeholder="Cari produk berdasarkan nama"
+            aria-label="Cari produk"
             className={`${INPUT_CLASSES} pl-9`}
           />
         </div>
@@ -120,10 +120,10 @@ export default function CatalogPage() {
           onChange={(event) =>
             updateParams({ category: event.target.value, page: undefined })
           }
-          aria-label="Filter by category"
+          aria-label="Pilih kategori"
           className={`${INPUT_CLASSES} sm:w-52`}
         >
-          <option value="">All categories</option>
+          <option value="">Semua kategori</option>
           {categories.map((item) => (
             <option key={item.id} value={item.slug}>
               {item.name}
@@ -136,7 +136,7 @@ export default function CatalogPage() {
           onChange={(event) =>
             updateParams({ sort: event.target.value, page: undefined })
           }
-          aria-label="Sort products"
+          aria-label="Urutkan produk"
           className={`${INPUT_CLASSES} sm:w-52`}
         >
           {SORT_OPTIONS.map((option) => (
@@ -148,7 +148,7 @@ export default function CatalogPage() {
       </div>
 
       {state.status === 'loading' && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: SKELETON_COUNT }, (_, index) => (
             <ProductCardSkeleton key={index} />
           ))}
@@ -165,20 +165,20 @@ export default function CatalogPage() {
       {state.status === 'success' && state.data.data.length === 0 && (
         <EmptyState
           icon={PackageSearch}
-          title="No products found"
+          title="Produk tidak ditemukan"
           description={
             hasFilters
-              ? 'Try a different search term or remove the filters.'
-              : 'There are no products in the catalog yet.'
+              ? 'Coba kata pencarian lain atau hapus filter.'
+              : 'Belum ada produk di katalog.'
           }
           action={
             hasFilters ? (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-sm font-medium text-primary hover:underline"
+                className="min-h-11 cursor-pointer text-sm font-medium text-primary hover:underline"
               >
-                Clear filters
+                Hapus filter
               </button>
             ) : undefined
           }
@@ -188,10 +188,10 @@ export default function CatalogPage() {
       {state.status === 'success' && state.data.data.length > 0 && (
         <>
           <p className="text-sm text-muted">
-            Showing {state.data.meta.from} to {state.data.meta.to} of{' '}
-            {state.data.meta.total} products
+            Menampilkan {state.data.meta.from}–{state.data.meta.to} dari{' '}
+            {state.data.meta.total} produk
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {state.data.data.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

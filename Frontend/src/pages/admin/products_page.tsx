@@ -20,7 +20,7 @@ import { TABLE_CELL, TABLE_HEAD_CELL } from '../../utils/table_styles'
 const PRODUCTS_PER_PAGE = 10
 const SEARCH_DELAY_MS = 400
 
-export default function AdminProductsPage() {
+export default function AdminProductPage() {
   const [searchInput, setSearchInput] = useState('')
   const search = useDebounce(searchInput.trim(), SEARCH_DELAY_MS)
   const [category, setCategory] = useState('')
@@ -45,7 +45,7 @@ export default function AdminProductsPage() {
 
     try {
       await deleteProduct(productToDelete.id)
-      toast.success(`${productToDelete.name} deleted`)
+      toast.success(`${productToDelete.name} berhasil dihapus`)
 
       // Kalau yang dihapus item terakhir di halaman ini, mundur satu halaman
       const isLastItemOnPage = state.status === 'success' && state.data.data.length === 1
@@ -63,16 +63,16 @@ export default function AdminProductsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-secondary">Products</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Produk</h1>
         <Link to="/admin/products/new" className={getButtonClasses('primary')}>
           <Plus className="size-4" aria-hidden="true" />
-          Add product
+          Tambah produk
         </Link>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="grid gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm sm:grid-cols-[1fr_13rem] sm:p-4">
         <div className="relative flex-1">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
@@ -85,8 +85,8 @@ export default function AdminProductsPage() {
               setSearchInput(event.target.value)
               setPage(1)
             }}
-            placeholder="Search products by name"
-            aria-label="Search products"
+            placeholder="Cari produk berdasarkan nama"
+            aria-label="Search produk"
             className={`${INPUT_CLASSES} pl-9`}
           />
         </div>
@@ -96,10 +96,10 @@ export default function AdminProductsPage() {
             setCategory(event.target.value)
             setPage(1)
           }}
-          aria-label="Filter by category"
+          aria-label="Pilih kategori"
           className={`${INPUT_CLASSES} sm:w-52`}
         >
-          <option value="">All categories</option>
+          <option value="">Semua kategori</option>
           {categories.status === 'success' &&
             categories.data.map((item) => (
               <option key={item.id} value={item.slug}>
@@ -111,7 +111,7 @@ export default function AdminProductsPage() {
 
       {state.status === 'loading' && (
         <div
-          className="animate-pulse space-y-2 rounded-xl border border-line bg-surface p-4"
+          className="animate-pulse space-y-2 rounded-2xl border border-line bg-white shadow-sm p-4"
           aria-hidden="true"
         >
           {Array.from({ length: 5 }, (_, index) => (
@@ -130,26 +130,30 @@ export default function AdminProductsPage() {
       {state.status === 'success' && state.data.data.length === 0 && (
         <EmptyState
           icon={PackageSearch}
-          title="No products found"
+          title="Produk tidak ditemukan"
           description={
             hasFilters
-              ? 'Try a different search or category.'
-              : 'Add your first product to get started.'
+              ? 'Coba pencarian atau kategori lain.'
+              : 'Tambahkan produk pertama Anda untuk memulai.'
           }
         />
       )}
 
       {state.status === 'success' && state.data.data.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+          <p className="text-sm text-muted">
+            Menampilkan {state.data.meta.from} to {state.data.meta.to} of{' '}
+            {state.data.meta.total} produk
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-sm">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-line">
-                  <th className={TABLE_HEAD_CELL}>Product</th>
-                  <th className={TABLE_HEAD_CELL}>Category</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Price</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Stock</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Actions</th>
+                  <th className={TABLE_HEAD_CELL}>Produk</th>
+                  <th className={TABLE_HEAD_CELL}>Kategori</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Harga</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Stok</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -208,14 +212,16 @@ export default function AdminProductsPage() {
             currentPage={state.data.meta.current_page}
             lastPage={state.data.meta.last_page}
             onPageChange={setPage}
+            mode="simple"
+            showWhenSinglePage
           />
         </>
       )}
 
       <ConfirmDialog
         open={productToDelete !== null}
-        title="Delete this product?"
-        description={`${productToDelete?.name ?? 'This product'} will be removed from the store. Past orders keep their records.`}
+        title="Hapus produk ini?"
+        description={`${productToDelete?.name ?? 'Product ini'} akan dihapus dari toko. Riwayat pesanan tetap tersimpan.`}
         confirmLabel="Delete"
         onConfirm={handleConfirmDelete}
         onCancel={() => setProductToDelete(null)}

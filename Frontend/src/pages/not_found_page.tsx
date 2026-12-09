@@ -7,11 +7,11 @@ export default function NotFoundPage() {
   return (
     <EmptyState
       icon={FileQuestion}
-      title="Page not found"
-      description="The page you are looking for does not exist."
+      title="Page tidak ditemukan"
+      description="Page yang Anda cari tidak tersedia."
       action={
         <Link to="/" className={getButtonClasses('primary')}>
-          Back to shop
+          Kembali ke toko
         </Link>
       }
     />

@@ -33,10 +33,10 @@ export default function AdminProductFormPage() {
   async function handleSubmit(payload: ProductPayload) {
     if (id) {
       await updateProduct(Number(id), payload)
-      toast.success('Product updated')
+      toast.success('Produk berhasil diperbarui')
     } else {
       await createProduct(payload)
-      toast.success('Product created')
+      toast.success('Produk berhasil ditambahkan')
     }
     navigate('/admin/products')
   }
@@ -56,11 +56,11 @@ export default function AdminProductFormPage() {
       return (
         <EmptyState
           icon={PackageX}
-          title="Product not found"
-          description="This product may have been deleted."
+          title="Produk tidak ditemukan"
+          description="Produk ini mungkin sudah dihapus."
           action={
             <Link to="/admin/products" className={getButtonClasses('primary')}>
-              Back to products
+              Kembali ke produk
             </Link>
           }
         />
@@ -89,7 +89,7 @@ export default function AdminProductFormPage() {
       <ProductForm
         categories={categories.data}
         initialProduct={product.data ?? undefined}
-        submitLabel={isEditing ? 'Save changes' : 'Create product'}
+        submitLabel={isEditing ? 'Simpan perubahan' : 'Buat produk'}
         onSubmit={handleSubmit}
         onCancel={() => navigate('/admin/products')}
       />
@@ -103,14 +103,14 @@ export default function AdminProductFormPage() {
         className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Back to products
+        Kembali ke produk
       </Link>
 
-      <h1 className="text-2xl font-semibold text-secondary">
-        {isEditing ? 'Edit product' : 'Add product'}
+      <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">
+        {isEditing ? 'Ubah produk' : 'Tambah produk'}
       </h1>
 
-      <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+      <div className="rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03] p-5 sm:p-6">
         {renderContent()}
       </div>
     </div>

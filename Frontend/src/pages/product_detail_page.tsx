@@ -39,11 +39,11 @@ export default function ProductDetailPage() {
     return (
       <EmptyState
         icon={PackageX}
-        title="Product not found"
-        description="This product may have been removed."
+        title="Product tidak ditemukan"
+        description="Product ini mungkin sudah dihapus."
         action={
           <Link to="/" className={getButtonClasses('primary')}>
-            Back to shop
+            Kembali ke toko
           </Link>
         }
       />
@@ -72,9 +72,9 @@ function ProductDetailView({ product }: { product: Product }) {
   function handleAddToCart() {
     const result = addItem(product, quantity)
     if (result.success) {
-      toast.success(`${product.name} added to cart`)
+      toast.success(`${product.name} berhasil ditambahkan ke keranjang`)
     } else {
-      toast.error(result.message ?? 'Could not add this product.')
+      toast.error(result.message ?? 'Produk belum dapat ditambahkan.')
     }
   }
 
@@ -85,7 +85,7 @@ function ProductDetailView({ product }: { product: Product }) {
         className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Back to shop
+        Kembali ke toko
       </Link>
 
       <div className="grid gap-8 md:grid-cols-2">
@@ -108,14 +108,14 @@ function ProductDetailView({ product }: { product: Product }) {
           <h1 className="text-3xl font-semibold text-secondary">{product.name}</h1>
 
           <div className="flex items-center gap-4">
-            <p className="text-2xl font-semibold text-secondary">
+            <p className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">
               {formatCurrency(product.price)}
             </p>
             <StockBadge stock={product.stock} />
           </div>
 
           <p className="max-w-prose whitespace-pre-line text-ink">
-            {product.description ?? 'No description available.'}
+            {product.description ?? 'Belum ada deskripsi.'}
           </p>
 
           <div className="space-y-3 border-t border-line pt-5">
@@ -127,7 +127,7 @@ function ProductDetailView({ product }: { product: Product }) {
                   onChange={setQuantity}
                 />
                 {inCart > 0 && (
-                  <span className="text-sm text-muted">{inCart} already in cart</span>
+                  <span className="text-sm text-muted">{inCart} sudah ada di keranjang</span>
                 )}
               </div>
             )}
@@ -138,7 +138,7 @@ function ProductDetailView({ product }: { product: Product }) {
               disabled={isOutOfStock}
             >
               <ShoppingCart className="size-4" aria-hidden="true" />
-              {isOutOfStock ? 'Out of stock' : 'Add to cart'}
+              {isOutOfStock ? 'Stok habis' : 'Tambah ke keranjang'}
             </Button>
           </div>
         </div>

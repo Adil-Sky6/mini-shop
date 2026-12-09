@@ -1,7 +1,7 @@
 export function ProductCardSkeleton() {
   return (
     <div
-      className="animate-pulse overflow-hidden rounded-xl border border-line bg-surface"
+      className="animate-pulse overflow-hidden rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03]"
       aria-hidden="true"
     >
       <div className="aspect-square bg-slate-100" />

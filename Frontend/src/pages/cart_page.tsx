@@ -33,18 +33,18 @@ export default function CartPage() {
   function handleClearCart() {
     clearCart()
     setIsClearDialogOpen(false)
-    toast.success('Cart cleared')
+    toast.success('Keranjang berhasil dikosongkan')
   }
 
   if (items.length === 0) {
     return (
       <EmptyState
         icon={ShoppingCart}
-        title="Your cart is empty"
-        description="Add a few products and they will show up here."
+        title="Keranjang Anda masih kosong"
+        description="Pilih produk yang Anda suka. Produk akan muncul di sini."
         action={
           <Link to="/" className={getButtonClasses('primary')}>
-            Browse products
+            Lihat produk
           </Link>
         }
       />
@@ -52,17 +52,17 @@ export default function CartPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-end justify-between gap-4">
-        <h1 className="text-2xl font-semibold text-secondary">Shopping cart</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Keranjang belanja</h1>
         <Button variant="ghost" onClick={() => setIsClearDialogOpen(true)}>
           <Trash2 className="size-4" aria-hidden="true" />
-          Clear cart
+          Kosongkan keranjang
         </Button>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <ul className="divide-y divide-line rounded-xl border border-line bg-surface lg:col-span-2">
+        <ul className="divide-y divide-line rounded-2xl border border-line bg-white shadow-sm lg:col-span-2">
           {items.map((item) => (
             <li key={item.productId} className="flex gap-4 p-4">
               <Link to={`/products/${item.productId}`} className="shrink-0">
@@ -82,7 +82,7 @@ export default function CartPage() {
                     {item.name}
                   </Link>
                   <p className="mt-1 text-sm text-muted">
-                    {formatCurrency(item.price)} each
+                    {formatCurrency(item.price)} per barang
                   </p>
                   <div className="mt-3">
                     <QuantitySelector
@@ -102,13 +102,13 @@ export default function CartPage() {
                     type="button"
                     onClick={() => {
                       removeItem(item.productId)
-                      toast.success(`${item.name} removed`)
+                      toast.success(`${item.name} dihapus dari keranjang`)
                     }}
-                    className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-danger focus-visible:outline-2 focus-visible:outline-primary"
-                    aria-label={`Remove ${item.name} from cart`}
+                    className="flex min-h-11 cursor-pointer items-center gap-1 text-sm text-muted transition-colors hover:text-danger focus-visible:outline-2 focus-visible:outline-primary"
+                    aria-label={`Delete ${item.name} from cart`}
                   >
                     <Trash2 className="size-4" aria-hidden="true" />
-                    Remove
+                    Hapus
                   </button>
                 </div>
               </div>
@@ -116,11 +116,11 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <aside className="h-fit space-y-4 rounded-xl border border-line bg-surface p-5">
-          <h2 className="font-semibold text-secondary">Order summary</h2>
+        <aside className="h-fit space-y-4 rounded-2xl border border-line bg-white p-5 shadow-sm">
+          <h2 className="font-semibold text-secondary">Ringkasan belanja</h2>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-muted">Items</dt>
+              <dt className="text-muted">Jumlah barang</dt>
               <dd className="font-medium">{totalItems}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base">
@@ -131,19 +131,19 @@ export default function CartPage() {
             </div>
           </dl>
           <Link to="/checkout" className={getButtonClasses('primary', 'w-full')}>
-            Go to checkout
+            Lanjut ke pembayaran
           </Link>
           <Link to="/" className={getButtonClasses('ghost', 'w-full')}>
-            Continue shopping
+            Lanjut belanja
           </Link>
         </aside>
       </div>
 
       <ConfirmDialog
         open={isClearDialogOpen}
-        title="Clear your cart?"
-        description="All products will be removed from your cart."
-        confirmLabel="Clear cart"
+        title="Kosongkan keranjang?"
+        description="Semua produk will be dihapus dari keranjang from your cart."
+        confirmLabel="Kosongkan keranjang"
         onConfirm={handleClearCart}
         onCancel={() => setIsClearDialogOpen(false)}
       />

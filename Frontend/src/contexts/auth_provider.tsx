@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUnauthorizedHandler(() => {
       clearToken()
       setState(SIGNED_OUT)
-      toast.error('Your session has expired. Please sign in again.')
+      toast.error('Sesi admin Anda sudah berakhir. Silakan masuk kembali.')
     })
     return () => setUnauthorizedHandler(null)
   }, [])

@@ -8,14 +8,14 @@ use RuntimeException;
 // Error bisnis saat checkout, dibalas sebagai 422 dengan format sama seperti validasi
 class CheckoutException extends RuntimeException
 {
-    public static function productUnavailable(int $productId): self
+    public static function productUnavailable(): self
     {
-        return new self("Produk dengan ID {$productId} sudah tidak tersedia.");
+        return new self("Salah satu produk di keranjang sudah tidak tersedia. Hapus produk tersebut, lalu coba lagi.");
     }
 
     public static function insufficientStock(string $productName, int $available): self
     {
-        return new self("Stok {$productName} tidak cukup. Tersisa {$available}.");
+        return new self("Stok {$productName} tinggal {$available}. Sesuaikan jumlah di keranjang, lalu coba lagi.");
     }
 
     // Ini error yang diharapkan, jadi tidak perlu masuk laravel.log

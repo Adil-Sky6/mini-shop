@@ -17,13 +17,13 @@ interface StatCardProps {
 
 function StatCard({ label, value, icon: Icon }: StatCardProps) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-line bg-surface p-5">
+    <div className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm">
       <div className="flex size-11 items-center justify-center rounded-lg bg-blue-50 text-primary">
         <Icon className="size-5" aria-hidden="true" />
       </div>
       <div>
         <p className="text-sm text-muted">{label}</p>
-        <p className="text-2xl font-semibold text-secondary">
+        <p className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">
           {value.toLocaleString('id-ID')}
         </p>
       </div>
@@ -36,8 +36,8 @@ export default function AdminDashboardPage() {
   const state = useRequest(`dashboard|${reloadKey}`, (signal) => fetchDashboard(signal))
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-secondary">Dashboard</h1>
+    <div className="space-y-7">
+      <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Ringkasan</h1>
 
       {state.status === 'loading' && (
         <div className="grid animate-pulse gap-4 sm:grid-cols-3" aria-hidden="true">
@@ -58,30 +58,30 @@ export default function AdminDashboardPage() {
         <>
           <div className="grid gap-4 sm:grid-cols-3">
             <StatCard
-              label="Total products"
+              label="Jumlah produk"
               value={state.data.total_products}
               icon={Package}
             />
             <StatCard
-              label="Total orders"
+              label="Jumlah pesanan"
               value={state.data.total_orders}
               icon={Receipt}
             />
             <StatCard
-              label="Items sold"
+              label="Barang terjual"
               value={state.data.total_items_sold}
               icon={ShoppingBasket}
             />
           </div>
 
-          <section className="rounded-xl border border-line bg-surface">
+          <section className="rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03]">
             <div className="flex items-center justify-between border-b border-line p-4">
-              <h2 className="font-semibold text-secondary">Recent orders</h2>
+              <h2 className="font-semibold text-secondary">Pesanan terbaru</h2>
               <Link
                 to="/admin/orders"
                 className="text-sm font-medium text-primary hover:underline"
               >
-                View all
+                Lihat semua
               </Link>
             </div>
 
@@ -89,8 +89,8 @@ export default function AdminDashboardPage() {
               <div className="p-4">
                 <EmptyState
                   icon={Receipt}
-                  title="No orders yet"
-                  description="Orders will appear here after customers check out."
+                  title="Belum ada pesanan"
+                  description="Pesanan pelanggan akan tampil di sini."
                 />
               </div>
             ) : (
@@ -98,9 +98,9 @@ export default function AdminDashboardPage() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-line">
-                      <th className={TABLE_HEAD_CELL}>Order number</th>
-                      <th className={TABLE_HEAD_CELL}>Date</th>
-                      <th className={TABLE_HEAD_CELL}>Items</th>
+                      <th className={TABLE_HEAD_CELL}>Nomor pesanan</th>
+                      <th className={TABLE_HEAD_CELL}>Tanggal</th>
+                      <th className={TABLE_HEAD_CELL}>Jumlah barang</th>
                       <th className={`${TABLE_HEAD_CELL} text-right`}>Total</th>
                     </tr>
                   </thead>

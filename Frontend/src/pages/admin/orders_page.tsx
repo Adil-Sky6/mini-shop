@@ -21,11 +21,11 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-secondary">Orders</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Pesanan</h1>
 
       {state.status === 'loading' && (
         <div
-          className="animate-pulse space-y-2 rounded-xl border border-line bg-surface p-4"
+          className="animate-pulse space-y-2 rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03] p-4"
           aria-hidden="true"
         >
           {Array.from({ length: 5 }, (_, index) => (
@@ -44,22 +44,22 @@ export default function AdminOrdersPage() {
       {state.status === 'success' && state.data.data.length === 0 && (
         <EmptyState
           icon={Receipt}
-          title="No orders yet"
-          description="Orders will appear here after customers check out."
+          title="Belum ada pesanan"
+          description="Pesanan pelanggan akan tampil di sini."
         />
       )}
 
       {state.status === 'success' && state.data.data.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-sm shadow-slate-900/[0.03]">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-line">
-                  <th className={TABLE_HEAD_CELL}>Order number</th>
-                  <th className={TABLE_HEAD_CELL}>Date</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Items</th>
+                  <th className={TABLE_HEAD_CELL}>Nomor pesanan</th>
+                  <th className={TABLE_HEAD_CELL}>Tanggal</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Jumlah barang</th>
                   <th className={`${TABLE_HEAD_CELL} text-right`}>Total</th>
-                  <th className={`${TABLE_HEAD_CELL} text-right`}>Detail</th>
+                  <th className={`${TABLE_HEAD_CELL} text-right`}>Rincian</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

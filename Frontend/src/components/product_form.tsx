@@ -54,35 +54,35 @@ function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {}
 
   if (!values.categoryId) {
-    errors.category_id = 'Choose a category.'
+    errors.category_id = 'Pilih kategori produk.'
   }
 
   const name = values.name.trim()
   if (!name) {
-    errors.name = 'Product name is required.'
+    errors.name = 'Mohon isi nama produk.'
   } else if (name.length > NAME_MAX_LENGTH) {
-    errors.name = `Product name must be at most ${NAME_MAX_LENGTH} characters.`
+    errors.name = `Nama produk maksimal ${NAME_MAX_LENGTH} karakter.`
   }
 
   if (values.price.trim() === '' || Number.isNaN(Number(values.price))) {
-    errors.price = 'Enter a valid price.'
+    errors.price = 'Masukkan harga dengan angka yang benar.'
   } else if (Number(values.price) < 0) {
-    errors.price = 'Price cannot be negative.'
+    errors.price = 'Harga tidak boleh kurang dari 0.'
   }
 
   const stock = Number(values.stock)
   if (values.stock.trim() === '' || !Number.isInteger(stock)) {
-    errors.stock = 'Stock must be a whole number.'
+    errors.stock = 'Masukkan stok dengan angka bulat.'
   } else if (stock < 0) {
-    errors.stock = 'Stock cannot be negative.'
+    errors.stock = 'Stok tidak boleh kurang dari 0.'
   }
 
   if (values.image.trim() && !isValidUrl(values.image.trim())) {
-    errors.image = 'Enter a valid image URL starting with http:// or https://.'
+    errors.image = 'Masukkan tautan gambar yang diawali http:// atau https://.'
   }
 
   if (values.description.length > DESCRIPTION_MAX_LENGTH) {
-    errors.description = `Description must be at most ${DESCRIPTION_MAX_LENGTH} characters.`
+    errors.description = `Deskripsi maksimal ${DESCRIPTION_MAX_LENGTH} karakter.`
   }
 
   return errors
@@ -159,7 +159,7 @@ export function ProductForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <Field label="Product name" htmlFor="name" error={errors.name}>
+      <Field label="Nama produk" htmlFor="name" error={errors.name}>
         <input
           id="name"
           type="text"
@@ -170,14 +170,14 @@ export function ProductForm({
         />
       </Field>
 
-      <Field label="Category" htmlFor="category" error={errors.category_id}>
+      <Field label="Kategori" htmlFor="category" error={errors.category_id}>
         <select
           id="category"
           value={values.categoryId}
           onChange={(event) => handleChange('categoryId', event.target.value)}
           className={INPUT_CLASSES}
         >
-          <option value="">Select a category</option>
+          <option value="">Pilih kategori</option>
           {categories.map((category) => (
             <option key={category.id} value={category.id}>
               {category.name}
@@ -187,7 +187,7 @@ export function ProductForm({
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Price (IDR)" htmlFor="price" error={errors.price}>
+        <Field label="Harga (IDR)" htmlFor="price" error={errors.price}>
           <input
             id="price"
             type="number"
@@ -200,7 +200,7 @@ export function ProductForm({
           />
         </Field>
 
-        <Field label="Stock" htmlFor="stock" error={errors.stock}>
+        <Field label="Stok" htmlFor="stock" error={errors.stock}>
           <input
             id="stock"
             type="number"
@@ -214,7 +214,7 @@ export function ProductForm({
         </Field>
       </div>
 
-      <Field label="Image URL" htmlFor="image" error={errors.image}>
+      <Field label="Tautan gambar" htmlFor="image" error={errors.image}>
         <input
           id="image"
           type="url"
@@ -226,13 +226,13 @@ export function ProductForm({
         {values.image.trim() && isValidUrl(values.image.trim()) && (
           <ProductImage
             src={values.image.trim()}
-            alt="Image preview"
+            alt="Pratinjau gambar"
             className="mt-2 size-28 rounded-lg border border-line"
           />
         )}
       </Field>
 
-      <Field label="Description" htmlFor="description" error={errors.description}>
+      <Field label="Deskripsi" htmlFor="description" error={errors.description}>
         <textarea
           id="description"
           rows={5}

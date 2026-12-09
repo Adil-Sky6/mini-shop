@@ -64,7 +64,7 @@ class OrderService
             $product = $products->get($productId);
 
             if ($product === null) {
-                throw CheckoutException::productUnavailable($productId);
+                throw CheckoutException::productUnavailable();
             }
 
             if ($product->stock < $quantity) {

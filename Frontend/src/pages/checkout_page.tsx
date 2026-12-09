@@ -39,7 +39,7 @@ export default function CheckoutPage() {
       clearCart()
     } catch (error) {
       toast.error(getErrorMessage(error))
-      // Stok atau produk mungkin berubah, perbarui cart supaya user bisa mencoba lagi
+      // Stock atau produk mungkin berubah, perbarui cart supaya user bisa mencoba lagi
       const notices = await syncWithServer()
       notices.forEach((notice) => toast.error(notice))
     } finally {
@@ -51,11 +51,11 @@ export default function CheckoutPage() {
     return (
       <EmptyState
         icon={ShoppingCart}
-        title="Nothing to check out"
-        description="Your cart is empty. Add some products first."
+        title="Belum ada barang untuk dibayar"
+        description="Keranjang Anda masih kosong. Pilih produk terlebih dahulu."
         action={
           <Link to="/" className={getButtonClasses('primary')}>
-            Browse products
+            Lihat produk
           </Link>
         }
       />
@@ -63,11 +63,11 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-secondary">Checkout</h1>
+    <div className="space-y-8">
+      <h1 className="text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Pembayaran</h1>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-line bg-surface lg:col-span-2">
+        <section className="rounded-2xl border border-line bg-white shadow-sm lg:col-span-2">
           <h2 className="border-b border-line p-4 font-semibold text-secondary">
             Your items
           </h2>
@@ -93,11 +93,11 @@ export default function CheckoutPage() {
           </ul>
         </section>
 
-        <aside className="h-fit space-y-4 rounded-xl border border-line bg-surface p-5">
-          <h2 className="font-semibold text-secondary">Payment summary</h2>
+        <aside className="h-fit space-y-4 rounded-2xl border border-line bg-white p-5 shadow-sm">
+          <h2 className="font-semibold text-secondary">Ringkasan pembayaran</h2>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-muted">Items</dt>
+              <dt className="text-muted">Jumlah barang</dt>
               <dd className="font-medium">{totalItems}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base">
@@ -108,13 +108,13 @@ export default function CheckoutPage() {
             </div>
           </dl>
           <Button className="w-full" onClick={handlePlaceOrder} isLoading={isSubmitting}>
-            Place order
+            Buat pesanan
           </Button>
           <p className="text-xs text-muted">
-            Prices and stock are checked again when you place the order.
+            Harga dan stok akan diperiksa kembali saat pesanan dibuat.
           </p>
           <Link to="/cart" className={getButtonClasses('ghost', 'w-full')}>
-            Back to cart
+            Kembali ke keranjang
           </Link>
         </aside>
       </div>
