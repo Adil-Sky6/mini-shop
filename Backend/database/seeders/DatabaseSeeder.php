@@ -10,6 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         // Urutan penting: kategori harus ada sebelum produk
         $this->call([
+            AdminSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
         ]);

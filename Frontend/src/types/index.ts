@@ -94,3 +94,22 @@ export interface ProductPayload {
   image: string | null
   stock: number
 }
+
+export interface AdminUser {
+  id: number
+  name: string
+  email: string
+  role: string
+}
+
+export interface LoginCredentials {
+  email: string
+  password: string
+  remember: boolean
+}
+
+export interface LoginResult {
+  user: AdminUser
+  token: string
+  expiresAt: string
+}

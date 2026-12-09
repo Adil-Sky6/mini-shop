@@ -1,9 +1,12 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { CartProvider } from './contexts/cart_provider'
+import { AdminRoute } from './components/admin_route'
+import { AdminArea } from './layouts/admin_area'
 import { AdminLayout } from './layouts/admin_layout'
 import { CustomerLayout } from './layouts/customer_layout'
 import AdminDashboardPage from './pages/admin/dashboard_page'
+import AdminLoginPage from './pages/admin/login_page'
 import AdminOrderDetailPage from './pages/admin/order_detail_page'
 import AdminOrdersPage from './pages/admin/orders_page'
 import AdminProductFormPage from './pages/admin/product_form_page'
@@ -29,13 +32,18 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          <Route path="admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboardPage />} />
-            <Route path="products" element={<AdminProductsPage />} />
-            <Route path="products/new" element={<AdminProductFormPage />} />
-            <Route path="products/:id/edit" element={<AdminProductFormPage />} />
-            <Route path="orders" element={<AdminOrdersPage />} />
-            <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+          <Route path="admin" element={<AdminArea />}>
+            <Route path="login" element={<AdminLoginPage />} />
+            <Route element={<AdminRoute />}>
+              <Route element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="products" element={<AdminProductsPage />} />
+                <Route path="products/new" element={<AdminProductFormPage />} />
+                <Route path="products/:id/edit" element={<AdminProductFormPage />} />
+                <Route path="orders" element={<AdminOrdersPage />} />
+                <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+              </Route>
+            </Route>
           </Route>
         </Routes>
         <Toaster position="top-right" closeButton />

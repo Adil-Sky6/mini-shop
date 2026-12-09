@@ -3,12 +3,22 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class AdminOrderTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Semua endpoint admin butuh login sebagai admin
+        Sanctum::actingAs(User::factory()->admin()->create());
+    }
 
     private function placeOrder(Product $product, int $quantity): int
     {
