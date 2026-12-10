@@ -24,6 +24,5 @@ Prompt proyek yang diberikan:
 - Pemeriksaan route API, service checkout, response resource, migration, seeder, dan test suite yang sudah ada.
 - Penyesuaian ukuran target sentuh dan cursor UI pada pagination, quantity selector, navigasi, dan beberapa aksi halaman.
 - Pemeriksaan backend tests, frontend production build, dan lint.
-- Penyusunan README proyek dan dokumentasi penggunaan AI.
 
 Perubahan dan dokumentasi tetap perlu ditinjau oleh pemilik proyek. Verifikasi click-through browser serta pemeriksaan responsive manual belum dilakukan pada sesi Codex ini.

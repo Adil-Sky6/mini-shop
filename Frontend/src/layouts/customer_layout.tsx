@@ -11,22 +11,22 @@ export function CustomerLayout() {
       <ScrollToTop />
 
       <header className="sticky top-0 z-20 border-b border-line/80 bg-white/90 shadow-sm shadow-slate-900/[0.02] backdrop-blur">
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-[4.5rem] max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="flex items-center gap-3 text-lg font-bold tracking-tight text-secondary"
+            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-tight text-secondary"
           >
             <ShoppingBag className="size-6 rounded-lg bg-blue-50 p-1 text-primary" aria-hidden="true" />
             MiniShop
           </Link>
 
-          <nav className="flex items-center gap-2">
+          <nav className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `min-h-11 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  isActive ? 'text-primary' : 'text-muted hover:text-ink'
+                `min-h-11 whitespace-nowrap rounded-xl px-1.5 py-2 text-xs font-semibold transition-colors sm:px-3.5 sm:text-sm ${
+                  isActive ? 'bg-blue-50 text-primary' : 'text-muted hover:bg-slate-50 hover:text-ink'
                 }`
               }
             >
@@ -34,13 +34,13 @@ export function CustomerLayout() {
             </NavLink>
             <NavLink
               to="/admin"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-xl px-1.5 py-2 text-xs font-semibold text-muted transition-colors hover:bg-slate-50 hover:text-ink sm:px-3.5 sm:text-sm"
             >
               Admin
             </NavLink>
             <Link
               to="/cart"
-              className="relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-white p-2 text-ink transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary"
+              className="relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line bg-white p-2 text-ink transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary"
               aria-label={`Keranjang, ${totalItems} ${totalItems === 1 ? 'barang' : 'barang'}`}
             >
               <ShoppingCart className="size-5" aria-hidden="true" />
